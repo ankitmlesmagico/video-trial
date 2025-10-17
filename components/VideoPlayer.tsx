@@ -55,7 +55,7 @@ export default function VideoPlayer({ src, width = 640, height = 360 }: VideoPla
       class SkipBackwardButton extends Button {
         constructor(player: any, options: any) {
           super(player, options);
-          this.controlText('Skip backward 5 seconds');
+          (this as any).controlText('Skip backward 5 seconds');
         }
         
         createEl() {
@@ -66,8 +66,8 @@ export default function VideoPlayer({ src, width = 640, height = 360 }: VideoPla
         }
         
         handleClick() {
-          const currentTime = this.player().currentTime();
-          this.player().currentTime(Math.max(0, currentTime - 5));
+          const currentTime = (this as any).player().currentTime();
+          (this as any).player().currentTime(Math.max(0, currentTime - 5));
         }
       }
       
@@ -101,15 +101,17 @@ export default function VideoPlayer({ src, width = 640, height = 360 }: VideoPla
         height={height}
         data-setup="{}"
       />
-      <style jsx global>{`
-        .vjs-progress-control {
-          display: none !important;
-        }
-        .vjs-skip-backward {
-          width: 3em;
-          cursor: pointer;
-        }
-      `}</style>
+      <style dangerouslySetInnerHTML={{
+        __html: `
+          .vjs-progress-control {
+            display: none !important;
+          }
+          .vjs-skip-backward {
+            width: 3em;
+            cursor: pointer;
+          }
+        `
+      }} />
     </div>
   );
 }
